@@ -1,0 +1,39 @@
+{% extends "admin_base.html" %}
+{% block title %}Degree &amp; Stream Management{% endblock %}
+{% block content %}
+<div class="admin-content admin-management">
+  <header class="management-heading"><div><span class="admin-eyebrow">Academic pathways</span><h1>Degree &amp; Stream Management</h1><p>Changes are saved to the platform database and used by student pages and Flora.</p></div><a class="admin-primary-button" href="#stream-form">＋ Add Degree</a></header>
+  <section class="admin-panel form-panel" id="stream-form">
+    <header class="admin-panel-heading"><div><span class="panel-heading-symbol">＋</span><h2>Add Study Stream</h2></div></header>
+    <form class="admin-form-grid" method="post" action="{{ url_for('admin_manage_streams') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add">
+      <label>Stream / Degree Name<input name="stream_name" maxlength="150" required></label><label>Matric Group<input name="matric_group" maxlength="50" required></label>
+      <label>Subjects<textarea name="subjects" rows="2" required></textarea></label><label>Degree Pathways<textarea name="degree_pathways" rows="2" required></textarea></label>
+      <label class="form-wide">Career Scope<textarea name="career_scope" rows="2" required></textarea></label>
+      <div class="form-actions"><button class="admin-primary-button" type="submit">Add study stream</button></div>
+    </form>
+  </section>
+  <section class="admin-panel table-panel">
+    <header class="admin-panel-heading"><div><span class="panel-heading-symbol">◇</span><h2>Degrees &amp; Streams</h2></div><span class="table-count">{{ streams|length }} pathways</span></header>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Stream</th><th>Group</th><th>Subjects</th><th>Pathways &amp; Careers</th><th>Manage</th></tr></thead><tbody>
+      {% for stream in streams %}
+      <tr>
+        <td><strong>{{ stream.stream_name }}</strong></td><td>{{ stream.matric_group }}</td><td>{{ stream.subjects|truncate(100, True, '…') }}</td><td>{{ stream.degree_pathways|truncate(100, True, '…') }}<small>{{ stream.career_scope|truncate(100, True, '…') }}</small></td>
+        <td class="table-actions">
+          <details class="inline-edit"><summary class="table-action-button">Edit</summary>
+            <form class="inline-edit-form admin-form-grid" method="post" action="{{ url_for('admin_manage_streams') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update"><input type="hidden" name="stream_id" value="{{ stream.id }}">
+              <label>Stream name<input name="stream_name" maxlength="150" value="{{ stream.stream_name }}" required></label><label>Matric group<input name="matric_group" maxlength="50" value="{{ stream.matric_group }}" required></label>
+              <label>Subjects<textarea name="subjects" rows="2" required>{{ stream.subjects }}</textarea></label><label>Degree pathways<textarea name="degree_pathways" rows="2" required>{{ stream.degree_pathways }}</textarea></label>
+              <label class="form-wide">Career scope<textarea name="career_scope" rows="2" required>{{ stream.career_scope }}</textarea></label>
+              <div class="form-actions"><button class="admin-primary-button" type="submit">Save changes</button></div>
+            </form>
+          </details>
+          <form method="post" action="{{ url_for('admin_delete_stream', stream_id=stream.id) }}" onsubmit="return confirm('Delete this stream?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="table-action-button table-delete" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      {% else %}<tr><td class="table-empty" colspan="5">No study streams are configured.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>
+{% endblock %}

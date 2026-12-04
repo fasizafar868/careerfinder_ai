@@ -1,0 +1,51 @@
+{% extends "admin_base.html" %}
+{% block title %}News Management{% endblock %}
+{% block content %}
+<div class="admin-content admin-management">
+  <header class="management-heading"><div><span class="admin-eyebrow">Content operations</span><h1>News Management</h1><p>Publish, edit, and remove articles shown to students and Flora.</p></div><a class="admin-primary-button" href="#add-news">＋ Add News</a></header>
+  <section class="admin-panel form-panel" id="add-news">
+    <header class="admin-panel-heading"><div><span class="panel-heading-symbol">＋</span><h2>Add News Article</h2></div></header>
+    <form class="admin-form-grid" method="post" enctype="multipart/form-data" action="{{ url_for('admin_manage_news') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add">
+      <label class="form-wide">Title<input name="title" maxlength="512" required></label>
+      <label>Description<textarea name="description" rows="3" required></textarea></label>
+      <label>Article URL<input name="url" type="url" maxlength="768" placeholder="https://" required></label>
+      <label>Category<input name="category" maxlength="100" placeholder="Admissions, Scholarships..." required></label>
+      <label>Source<input name="source" maxlength="100" placeholder="Publisher" required></label>
+      <label>Image URL<input name="image_url" type="url" maxlength="2048" placeholder="https://..."><small class="form-hint">Use a web image URL or upload a file. An uploaded file takes priority.</small></label>
+      <label>Choose image file<input name="image_file" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp"><small class="form-hint">JPG, PNG, GIF, or WebP · up to 5 MB</small></label>
+      <label>Published date<input name="published_date" type="datetime-local"></label>
+      <div class="form-actions"><button class="admin-primary-button" type="submit">Publish article</button></div>
+    </form>
+  </section>
+  <section class="admin-panel table-panel">
+    <header class="admin-panel-heading"><div><span class="panel-heading-symbol">▤</span><h2>Published Articles</h2></div><span class="table-count">{{ articles|length }} articles</span></header>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Article</th><th>Category</th><th>Source</th><th>Published</th><th>Manage</th></tr></thead><tbody>
+      {% for article in articles %}
+      <tr>
+        <td><strong>{{ article.title }}</strong><small>{{ article.description|truncate(100, True, '…') }}</small></td>
+        <td><span class="table-chip">{{ article.category }}</span></td><td>{{ article.source }}</td>
+        <td>{{ article.published_date.strftime('%b %d, %Y') if article.published_date else 'Unscheduled' }}</td>
+        <td class="table-actions">
+          <details class="inline-edit"><summary class="table-action-button">Edit</summary>
+            <form class="inline-edit-form admin-form-grid" method="post" enctype="multipart/form-data" action="{{ url_for('admin_manage_news') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update"><input type="hidden" name="article_id" value="{{ article.id }}">
+              <label class="form-wide">Title<input name="title" maxlength="512" value="{{ article.title }}" required></label>
+              <label>Description<textarea name="description" rows="3" required>{{ article.description }}</textarea></label>
+              <label>URL<input name="url" type="url" maxlength="768" value="{{ article.url }}" required></label>
+              <label>Category<input name="category" maxlength="100" value="{{ article.category }}" required></label>
+              <label>Source<input name="source" maxlength="100" value="{{ article.source }}" required></label>
+              <label>Image URL<input name="image_url" type="url" maxlength="2048" value="{{ article.image_url if article.image_url and article.image_url.startswith('http') else '' }}" placeholder="https://..."><small class="form-hint">Uploading a new image takes priority. Leave both blank to keep the current image.</small></label>
+              <label>Choose image file<input name="image_file" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp"><small class="form-hint">JPG, PNG, GIF, or WebP · up to 5 MB</small></label>
+              <label>Date<input name="published_date" type="datetime-local" value="{{ article.published_date.strftime('%Y-%m-%dT%H:%M') if article.published_date else '' }}"></label>
+              <div class="form-actions"><button class="admin-primary-button" type="submit">Save changes</button></div>
+            </form>
+          </details>
+          <form method="post" action="{{ url_for('admin_delete_news', article_id=article.id) }}" onsubmit="return confirm('Delete this article?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="table-action-button table-delete" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      {% else %}<tr><td class="table-empty" colspan="5">No articles yet. Publish your first update above.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>
+{% endblock %}

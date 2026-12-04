@@ -1,0 +1,214 @@
+{
+  "verified_on": "2026-12-03",
+  "purpose": "A source-backed snapshot for counseling students in Pakistan from Matric/SSC through pre-BS study, technical training, and skills programs.",
+  "counseling_rules": [
+    "Ask the student's current qualification, subjects or group, marks if relevant, target city and province, budget, preferred study mode, and career interest. Ask only for details needed to answer the current question.",
+    "Distinguish Matric/SSC, O Levels, HSSC/Intermediate, A Levels, DAE, and NVQF qualifications. Do not imply that one automatically equals another.",
+    "Explain that admission eligibility, subject combinations, equivalence, fees, locations, and intake dates depend on the institution, board, qualification-awarding body, and current prospectus.",
+    "For an institute in a named city, provide a verified official directory that can be filtered by city or district. Only name a campus when its location and relevant program are present in the supplied context or a verified official source.",
+    "Do not invent campuses, private or government status, recognition, fees, scholarships, job placement, admission status, deadlines, or contact details.",
+    "Separate academic qualifications from short skills training. DigiSkills courses and a short NAVTTC course do not by themselves equal HSSC, a DAE, or a university degree.",
+    "Mention that this knowledge snapshot was checked on 2026-12-03. Treat admission status as a dated snapshot, not live availability; direct the student to the official source before they apply."
+  ],
+  "study_routes": [
+    {
+      "name": "HSSC / Intermediate",
+      "typical_entry": "Matric/SSC or an accepted equivalent.",
+      "options": [
+        "FSc Pre-Medical",
+        "FSc Pre-Engineering",
+        "ICS / Computer Science",
+        "I.Com / Commerce",
+        "FA / Humanities",
+        "General Science and other groups offered by the board or college"
+      ],
+      "guidance": "Subject groups and later degree eligibility vary by board and institution. Check the target university's subject requirements before choosing a group.",
+      "sources": [
+        "https://ocas.punjab.gov.pk/",
+        "https://hep.punjab.gov.pk/detail/colleges",
+        "https://college.sindh.gov.pk/",
+        "https://fbise.edu.pk/"
+      ]
+    },
+    {
+      "name": "Cambridge O Levels / IGCSE and A Levels",
+      "typical_entry": "O Levels/IGCSE are a school qualification route; A Levels are a post-O-Level route.",
+      "guidance": "Students generally need the relevant IBCC equivalence for Pakistani SSC/HSSC admission or further-study requirements. Subject, grade, and group rules can change; do not calculate or guarantee equivalence without checking IBCC.",
+      "sources": [
+        "https://ibcc.edu.pk/",
+        "https://www.britishcouncil.pk/exam/igcse-olevels-a-advance-levels"
+      ]
+    },
+    {
+      "name": "Undergraduate entry after HSSC / A Levels",
+      "typical_entry": "HSSC/Intermediate or accepted A-Level equivalence, plus the subject combination, marks, tests, and other criteria required by the target institution.",
+      "guidance": "Students can investigate eligible associate or bachelor's programs after completing the required upper-secondary qualification. This is a later step, not a direct Matric-to-BS shortcut. Confirm the specific program's current requirements and verify the institution with HEC.",
+      "sources": [
+        "https://www.hec.gov.pk/english/universities/pages/recognised.aspx",
+        "https://ibcc.edu.pk/"
+      ]
+    },
+    {
+      "name": "DAE / technical diploma",
+      "typical_entry": "Many DAE programs are designed for students after SSC/Matric, but entry subjects, marks, age, duration, and intake are program-specific.",
+      "guidance": "Punjab TEVTA describes the DAE as a three-year diploma and lists 32 disciplines on its current site. Other provinces and institutes may offer different disciplines and rules. DAE progression into a bachelor's program is subject to the receiving institution's current eligibility rules.",
+      "sources": [
+        "https://tevta.gop.pk/",
+        "https://portal.tevta.gop.pk/rpt_zonedistrictcitygenderwiseInst_V11.aspx?s=100"
+      ]
+    },
+    {
+      "name": "Government vocational / TVET training",
+      "typical_entry": "Requirements vary by trade and training batch; some courses accept Matric while others specify different age, education, or assessment requirements.",
+      "guidance": "NAVTTC's NVQF page describes Levels 1-4 as National Vocational Certificates and Level 5 as a Diploma; Levels 6-8 are degree qualifications. NVQF level is not a guarantee of admission to a particular course or university. Check the course and awarding-body requirements.",
+      "sources": [
+        "https://navttc.gov.pk/nvqf/",
+        "https://navttc.gov.pk/courses/",
+        "https://navttc.gov.pk/student/",
+        "https://nsis.navttc.gov.pk/"
+      ]
+    },
+    {
+      "name": "Short skills and digital training",
+      "typical_entry": "Course-specific; check the current provider notice.",
+      "guidance": "NAVTTC and provincial TEVTAs publish trade-based training. DigiSkills.pk provides online freelancing and digital-skills training. These courses can complement academic study but are not substitutes for Matric, HSSC, DAE, or a recognized degree.",
+      "sources": [
+        "https://navttc.gov.pk/student/",
+        "https://www.digiskills.pk/",
+        "https://www.digiskills.pk/Courses.aspx"
+      ]
+    },
+    {
+      "name": "Open / distance / online study",
+      "typical_entry": "Program-specific; verify the latest prospectus and admission portal.",
+      "guidance": "Allama Iqbal Open University provides admission and learning services through its official site. Virtual University is a separate university option for eligible applicants; do not present either as a guaranteed Matric-to-BS shortcut. Check the exact program's minimum qualification and study mode.",
+      "sources": [
+        "https://www.aiou.edu.pk/",
+        "https://www.aiou.edu.pk/oas-fresh-admission",
+        "https://aaghi.aiou.edu.pk/",
+        "https://www.vu.edu.pk/"
+      ]
+    }
+  ],
+  "regional_provider_directories": [
+    {
+      "region": "Punjab",
+      "provider": "Punjab TEVTA",
+      "coverage": "Government technical and vocational institutes; the official portal provides separate technical-college and vocational-college listings with district/city filters.",
+      "sources": [
+        "https://tevta.gop.pk/",
+        "https://portal.tevta.gop.pk/rpt_zonedistrictcitygenderwiseInst_V11.aspx?s=100",
+        "https://portal.tevta.gop.pk/rpt_zonedistrictcitygenderwiseInst_V11.aspx?s=300"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "provider": "Sindh TEVTA (STEVTA)",
+      "coverage": "Official institute listing includes institute locations; consult its current courses and admissions pages.",
+      "sources": [
+        "https://stevta.gos.pk/institutes.aspx",
+        "https://stevta.gos.pk/courses.aspx",
+        "https://stevta.gos.pk/AddForm.aspx"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "provider": "KP-TEVTA",
+      "coverage": "Official provincial technical and vocational training authority; use its current institute, course, and notice information.",
+      "sources": [
+        "https://kptevta.gov.pk/"
+      ]
+    },
+    {
+      "region": "Balochistan",
+      "provider": "B-TEVTA",
+      "coverage": "Official provincial technical and vocational training authority; check its current news, course, and admission notices.",
+      "sources": [
+        "https://btevta.gob.pk/"
+      ]
+    },
+    {
+      "region": "Pakistan-wide",
+      "provider": "NAVTTC",
+      "coverage": "National vocational training, course, accreditation, and application information. Provider and intake availability changes by program and city.",
+      "sources": [
+        "https://navttc.gov.pk/student/",
+        "https://navttc.gov.pk/courses/",
+        "https://nsis.navttc.gov.pk/"
+      ]
+    }
+  ],
+  "regional_college_directories": [
+    {
+      "region": "Punjab",
+      "coverage": "Punjab Higher Education Department links to public-college information, OCAS public-college admissions and participating colleges, and all nine BISE boards. Confirm current admissions and affiliation on the live official portal before applying.",
+      "sources": [
+        "https://hed.punjab.gov.pk/colleges",
+        "https://hep.punjab.gov.pk/detail/colleges",
+        "https://ocas.punjab.gov.pk/",
+        "https://hed.punjab.gov.pk/boards"
+      ]
+    },
+    {
+      "region": "Sindh",
+      "coverage": "Use the College Education Department for public-college notices and the relevant BISE for affiliation and examination details. BIEK is the Intermediate board for Karachi; other Sindh cities use their relevant board.",
+      "sources": [
+        "https://college.sindh.gov.pk/",
+        "https://www.biek.edu.pk/"
+      ]
+    },
+    {
+      "region": "Federal / Islamabad",
+      "coverage": "Use the relevant Federal Board information for affiliated institutions and HSSC rules; confirm the student's city and board jurisdiction.",
+      "sources": [
+        "https://fbise.edu.pk/"
+      ]
+    },
+    {
+      "region": "Khyber Pakhtunkhwa",
+      "coverage": "Use the Higher Education Department for public-college and board information, and KP-TEVTA for technical/vocational options. Confirm the current campus and qualification directly with the authority.",
+      "sources": [
+        "https://hed.gkp.pk/",
+        "https://kptevta.gov.pk/"
+      ]
+    }
+  ],
+  "institute_verification": {
+    "intermediate_colleges": "This guide does not contain a complete current nationwide list of public and private HSSC colleges. For a named city, direct the student to the relevant provincial/territorial education department or examination board's current affiliated-college list and ask them to confirm affiliation. Punjab HED and OCAS provide public-college information; private-college recognition must be checked with the relevant board.",
+    "universities_after_hssc": "Use HEC's recognized university/institution list for the university stage. HEC's list is not a substitute for an intermediate-college directory.",
+    "private_and_online_providers": "Verify recognition, awarding body, campus, mode, and qualification level before recommending a provider. A website, short course, or marketing claim alone does not establish accreditation.",
+    "sources": [
+      "https://hed.punjab.gov.pk/colleges",
+      "https://hep.punjab.gov.pk/detail/colleges",
+      "https://ocas.punjab.gov.pk/",
+      "https://college.sindh.gov.pk/",
+      "https://fbise.edu.pk/",
+      "https://www.hec.gov.pk/english/universities/pages/recognised.aspx",
+      "https://ibcc.edu.pk/",
+      "https://navttc.gov.pk/affiliation/",
+      "https://ams.nac.gov.pk/"
+    ]
+  },
+  "program_notices_checked": [
+    {
+      "program": "NAVTTC Skills of Tomorrow 2026",
+      "status_as_displayed": "The NAVTTC student page listed the program as open for applications and showed eligibility as age 18-35 and Matric+ when checked.",
+      "checked_on": "2026-12-03",
+      "sources": [
+        "https://navttc.gov.pk/student/",
+        "https://nsis.navttc.gov.pk/"
+      ],
+      "caution": "This notice applies only to this named program and can change. Do not state that it is currently open based only on this snapshot; direct the student to verify NSIS."
+    },
+    {
+      "program": "Punjab OCAS 2026",
+      "status_as_displayed": "The OCAS page showed a 2026 Intermediate and Bachelor admissions portal live notice dated 2026-10-07 when checked.",
+      "checked_on": "2026-12-03",
+      "sources": [
+        "https://ocas.punjab.gov.pk/"
+      ],
+      "caution": "This is a dated notice for public colleges in Punjab; verify the live OCAS portal and current deadlines before advising the student to apply."
+    }
+  ],
+  "admissions_status_note": "Admissions and training batches are dynamic. The program_notices_checked entries are dated snapshots, not a live availability feed. Verify status, eligibility, deadlines, and city-specific availability on the official page or application portal."
+}

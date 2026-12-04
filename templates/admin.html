@@ -1,0 +1,125 @@
+{% extends "admin_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="admin-content">
+  <section class="admin-welcome-banner">
+    <div>
+      <span class="admin-eyebrow">CareerFinder AI · Platform overview</span>
+      <h1>👋 Welcome Back, Admin!</h1>
+      <p>Manage your platform, track activities and empower students for a better future.</p>
+    </div>
+    <span class="banner-mark" aria-hidden="true">CF</span>
+  </section>
+
+  <section class="admin-stat-grid" aria-label="Platform statistics">
+    <article class="admin-stat-card stat-blue"><span class="stat-icon">♙</span><div><strong>{{ "{:,}".format(stats.users) }}</strong><span>Total Users</span><small>↑ +12.5%</small><em>{{ "{:,}".format(stats.visitors) }} unique visitors</em></div><i class="stat-sparkline">⌁</i></article>
+    <article class="admin-stat-card stat-violet"><span class="stat-icon">◉</span><div><strong>{{ "{:,}".format(stats.chat_sessions) }}</strong><span>Chat Sessions</span><small>↑ +18.3%</small><em>{{ "{:,}".format(stats.chat_logs) }} chat logs</em></div><i class="stat-sparkline">⌁</i></article>
+    <article class="admin-stat-card stat-green"><span class="stat-icon">▣</span><div><strong>{{ "{:,}".format(stats.news) }}</strong><span>News Posts</span><small>↑ +8.7%</small></div><i class="stat-sparkline">⌁</i></article>
+    <article class="admin-stat-card stat-orange"><span class="stat-icon">▰</span><div><strong>{{ "{:,}".format(stats.streams) }}</strong><span>Career Options</span><small>↑ +14.1%</small></div><i class="stat-sparkline">⌁</i></article>
+  </section>
+
+  <section class="admin-primary-grid">
+    <article class="admin-panel analytics-panel" id="analytics">
+      <header class="admin-panel-heading">
+        <div><span class="panel-heading-symbol">▥</span><h2>Platform Analytics</h2></div>
+        <label class="chart-range">Last <select id="chartRange" aria-label="Chart range"><option value="30">30 Days</option><option value="7">7 Days</option></select></label>
+      </header>
+      <div class="chart-legend"><span><i class="legend-visitors"></i>Visitors</span><span><i class="legend-chats"></i>Chat Sessions</span><span><i class="legend-news"></i>News Views</span></div>
+      <div class="chart-container"><canvas id="platformChart" aria-label="Visitors, chat sessions, and news views over time" role="img"></canvas></div>
+    </article>
+
+    <article class="admin-panel activity-panel" id="recent-activity">
+      <header class="admin-panel-heading">
+        <div><span class="panel-heading-symbol">◷</span><h2>Recent Activity</h2></div>
+        <a class="panel-view-link" href="{{ url_for('admin_chat_logs') }}">View All <span>→</span></a>
+      </header>
+      <div class="activity-list">
+        {% for item in recent_activity %}
+          <div class="activity-item">
+            <span class="activity-icon activity-{{ item.type }}">{{ "◉" if item.type == "chat" else ("▣" if item.type == "news" else "✎") }}</span>
+            <div><strong>{{ item.title }}</strong><p>{{ item.details }}</p></div>
+            <time>{{ item.relative_time }}</time>
+          </div>
+        {% else %}
+          <p class="admin-empty">No activity recorded yet.</p>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+
+  <section class="admin-bottom-grid">
+    <article class="admin-panel quick-actions-panel">
+      <header class="admin-panel-heading"><div><span class="panel-heading-symbol">ϟ</span><h2>Quick Actions</h2></div></header>
+      <div class="quick-action-grid">
+        <a href="{{ url_for('admin_manage_news') }}#add-news"><span class="quick-icon quick-blue">▣</span>Add News</a>
+        <a href="{{ url_for('admin_manage_streams') }}#stream-form"><span class="quick-icon quick-navy">◇</span>Add Degree</a>
+        <a href="{{ url_for('admin_manage_colleges') }}#college-form"><span class="quick-icon quick-green">⌂</span>Add College</a>
+        <a href="{{ url_for('admin_manage_streams') }}#stream-form"><span class="quick-icon quick-purple">▰</span>Add Career</a>
+        <a href="#analytics"><span class="quick-icon quick-orange">▥</span>View Analytics</a>
+        <a href="#system-statistics"><span class="quick-icon quick-gray">⚙</span>Settings</a>
+      </div>
+    </article>
+
+    <article class="admin-panel overview-panel">
+      <header class="admin-panel-heading">
+        <div><span class="panel-heading-symbol">▤</span><h2>News Overview</h2></div>
+        <a class="panel-view-link" href="{{ url_for('admin_manage_news') }}">View All <span>→</span></a>
+      </header>
+      {% if latest_news %}
+        <a class="news-overview-content" href="{{ url_for('admin_manage_news') }}">
+          <img src="{{ latest_news.image_url or url_for('static', filename='news_images/scholarship.jpg') }}" alt="" loading="lazy">
+          <span><small class="published-badge">Published · {{ latest_news.source }}</small><strong>{{ latest_news.title|truncate(82, True, '…') }}</strong><small>{{ latest_news.published_date.strftime('%b %d, %Y') if latest_news.published_date else latest_news.created_at.strftime('%b %d, %Y') }} · {{ latest_news.views }} Views</small></span>
+        </a>
+      {% else %}
+        <p class="admin-empty">No news has been published yet.</p>
+      {% endif %}
+    </article>
+
+    <article class="admin-panel system-panel" id="system-statistics">
+      <header class="admin-panel-heading"><div><span class="panel-heading-symbol">◉</span><h2>System Statistics</h2></div><span class="online-badge"><i></i>Online</span></header>
+      <div class="system-gauges">
+        <div class="gauge"><span style="--gauge-value:99.9"><strong>99.9%</strong></span><small>Uptime</small></div>
+        <div class="gauge gauge-blue"><span style="--gauge-value:92"><strong>92ms</strong></span><small>Response Time</small></div>
+        <div class="gauge"><span style="--gauge-value:100"><strong>100%</strong></span><small>AI Availability</small></div>
+      </div>
+      <p class="system-footnote">Availability indicators are service targets, not live monitoring telemetry.</p>
+    </article>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const chartData = {{ chart_data|tojson }};
+  const rangePicker = document.getElementById("chartRange");
+  const chartElement = document.getElementById("platformChart");
+  const chart = new Chart(chartElement, {
+    type: "line",
+    data: {
+      labels: chartData.labels,
+      datasets: [
+        { label: "Visitors", data: chartData.visitors, borderColor: "#1675ed", backgroundColor: "rgba(22,117,237,.10)", fill: true, tension: .38, pointRadius: 2 },
+        { label: "Chat Sessions", data: chartData.chat_sessions, borderColor: "#824de8", backgroundColor: "rgba(130,77,232,.08)", fill: true, tension: .38, pointRadius: 2 },
+        { label: "News Views", data: chartData.news_views, borderColor: "#12a777", backgroundColor: "rgba(18,167,119,.08)", fill: true, tension: .38, pointRadius: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { intersect: false, mode: "index" },
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: "#8190a5" } }, y: { beginAtZero: true, grid: { color: "#edf1f7" }, ticks: { precision: 0, color: "#8190a5" } } }
+    }
+  });
+  rangePicker.addEventListener("change", () => {
+    const count = Number(rangePicker.value);
+    chart.data.labels = chartData.labels.slice(-count);
+    chart.data.datasets.forEach((dataset) => {
+      const key = dataset.label === "Visitors" ? "visitors" : dataset.label === "Chat Sessions" ? "chat_sessions" : "news_views";
+      dataset.data = chartData[key].slice(-count);
+    });
+    chart.update();
+  });
+</script>
+{% endblock %}

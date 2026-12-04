@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a3b">
+    <meta name="description" content="Discover the latest admissions news and career opportunities with CareerFinder AI.">
+    <title>Career Dashboard | CareerFinder AI</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='careerfinder-logo.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='15') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css', v='14') }}">
+  </head>
+  <body class="dashboard-page">
+    <header class="site-header dashboard-header">
+      <a class="brand dashboard-brand" href="{{ url_for('dashboard') }}" aria-label="CareerFinder AI dashboard">
+        <img class="brand-mark" src="{{ url_for('static', filename='careerfinder-logo.svg') }}" alt="" aria-hidden="true">
+        <span>CareerFinder <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="dashboard-nav" aria-label="Dashboard navigation">
+        <a class="dashboard-nav-link active" href="{{ url_for('dashboard') }}">Home</a>
+        <details class="dashboard-dropdown">
+          <summary class="dashboard-nav-link">
+            Explore Degrees
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg>
+          </summary>
+          <div class="dashboard-dropdown-menu">
+            <a href="#study-routes">Study Routes After Matric</a>
+            <a href="#popular-disciplines">Popular Disciplines</a>
+            <a href="#software-development">Software Development</a>
+            <a href="#medical-healthcare">Medical &amp; Healthcare</a>
+            <a href="#data-science-ai">Data Science &amp; AI</a>
+            <a href="#cybersecurity">Cybersecurity</a>
+            <a href="#cloud-computing">Cloud Computing</a>
+            <a href="#engineering">Engineering</a>
+          </div>
+        </details>
+        <a class="dashboard-nav-link" href="{{ url_for('news') }}">News &amp; Updates</a>
+        <a class="dashboard-nav-link" href="{{ url_for('about') }}">About</a>
+      </nav>
+
+      <div class="dashboard-right">
+        <div class="dashboard-user">
+          <span>Welcome, <strong>{{ session.get('user_name', 'Student') }}</strong></span>
+          <form action="{{ url_for('logout') }}" method="post">
+            <button class="dashboard-logout" type="submit">Logout</button>
+          </form>
+        </div>
+        {% if session.get('is_admin') is sameas true and session.get('user_email', '')|lower == 'fasizafar868@gmail.com' %}
+          <a class="dashboard-admin" href="{{ url_for('admin_dashboard') }}" aria-label="Admin Dashboard">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 5v4c0 4.4-2.8 7.3-7 9-4.2-1.7-7-4.6-7-9V5z"></path><path d="m7 10 2 2 4-4"></path></svg>
+            Admin Dashboard
+          </a>
+        {% endif %}
+        <a class="dashboard-start" href="#career-opportunities">Get Started <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="dashboard-hero" aria-labelledby="dashboardHeroTitle">
+        <div class="dashboard-hero-copy">
+          <h1 id="dashboardHeroTitle">Latest News &amp;<br><span>Career Opportunities</span></h1>
+          <p>Stay informed. Explore opportunities. Build your future.</p>
+        </div>
+      </section>
+
+      <div class="dashboard-main">
+        <div class="dashboard-content-grid">
+          <section class="dashboard-card news-panel" id="latest-news" aria-labelledby="newsTitle">
+            <header class="dashboard-panel-heading">
+              <span class="panel-heading-icon news-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 10v4h3l8 5V5l-8 5H4z"></path><path d="M7 14l2 6h3l-2-7M18 9l2-2m-2 10 2 2"></path></svg>
+              </span>
+              <h2 id="newsTitle">Latest News &amp; Admissions</h2>
+              <a class="panel-view-all" href="#latest-news-list">View All News <span aria-hidden="true">→</span></a>
+            </header>
+
+            <div class="news-list" id="latest-news-list">
+              {% if dashboard_news %}
+                {% for item in dashboard_news %}
+                  <article class="news-item">
+                    {% if item.image_url or item.commons_image_url %}
+                      <img class="news-thumbnail" src="{{ item.image_url or item.commons_image_url }}" alt="{{ item.title }}" loading="lazy" decoding="async">
+                    {% else %}
+                      <div class="news-thumbnail news-thumbnail-empty" role="img" aria-label="No original story photo available">Photo unavailable</div>
+                    {% endif %}
+                    <div class="news-details">
+                      <span class="news-badge badge-{{ item.category|lower|replace(' ', '-')|replace('&', 'and') }}">{{ item.category }}</span>
+                      <h3>{{ item.title }}</h3>
+                      <p>{{ item.description }}</p>
+                      {% if item.image_url and item.url %}
+                        <small class="commons-image-credit">
+                          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Story photo · {{ item.source }}</a>
+                        </small>
+                      {% elif item.commons_image_url and item.commons_image_page_url %}
+                        <small class="commons-image-credit">
+                          <a href="{{ item.commons_image_page_url }}" target="_blank" rel="noopener noreferrer">Photo: {{ item.commons_image_credit }}</a>
+                          {% if item.commons_image_license_url %}
+                            · <a href="{{ item.commons_image_license_url }}" target="_blank" rel="noopener noreferrer">{{ item.commons_image_license }}</a>
+                          {% else %}
+                            · {{ item.commons_image_license }}
+                          {% endif %}
+                        </small>
+                      {% endif %}
+                      <div class="news-item-footer">
+                        <span class="news-meta"><span>▦</span> {{ item.date }} <i></i> {{ item.source }}</span>
+                        <a class="read-more" href="{{ url_for('read_news_article', article_id=item.article_id) }}">Read More <span aria-hidden="true">→</span></a>
+                      </div>
+                    </div>
+                  </article>
+                {% endfor %}
+              {% else %}
+                <p class="news-empty-state">No recent news is available right now.</p>
+              {% endif %}
+            </div>
+          </section>
+
+          <section class="dashboard-card career-panel" id="career-opportunities" aria-labelledby="careerTitle">
+            <header class="dashboard-panel-heading">
+              <span class="panel-heading-icon career-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"></path></svg>
+              </span>
+              <h2 id="careerTitle">Career Opportunities</h2>
+              <a class="panel-view-all" href="#career-opportunities">View All Careers <span aria-hidden="true">→</span></a>
+            </header>
+
+            <div class="opportunities-grid">
+              <article class="opportunity-card" id="software-development">
+                <span class="opportunity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="25" rx="3"></rect><path d="M17 18l-5 4 5 4m14-8 5 4-5 4m-5-7-4 9m-12 9h28m-14-4v4"></path></svg>
+                </span>
+                <span class="opportunity-copy"><strong>Software Development</strong><small>Build innovative solutions in the tech world.</small></span>
+                <button class="opportunity-arrow" type="button" aria-label="Ask Flora about software development" data-chat-prompt="Tell me about software development careers and the degrees that can lead to them.">→</button>
+              </article>
+
+              <article class="opportunity-card" id="medical-healthcare">
+                <span class="opportunity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M12 9v9a12 12 0 0 0 24 0V9"></path><path d="M8 9v5a4 4 0 0 0 8 0V9m16 0v5a4 4 0 0 0 8 0V9M24 30v5a6 6 0 0 0 12 0v-3"></path><circle cx="36" cy="29" r="3"></circle><circle cx="24" cy="39" r="2"></circle></svg>
+                </span>
+                <span class="opportunity-copy"><strong>Medical &amp; Healthcare</strong><small>Serve humanity with expertise.</small></span>
+                <button class="opportunity-arrow" type="button" aria-label="Ask Flora about medical and healthcare careers" data-chat-prompt="What study paths can lead to a medical or healthcare career after matric?">→</button>
+              </article>
+
+              <article class="opportunity-card" id="data-science-ai">
+                <span class="opportunity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M7 40h35M11 35V25h7v10m5 0V18h7v17m5 0V10h7v25"></path><path d="m11 18 10-7 8 3 12-8m-7 0h7v7"></path></svg>
+                </span>
+                <span class="opportunity-copy"><strong>Data Science &amp; AI</strong><small>Turn data into intelligence.</small></span>
+                <button class="opportunity-arrow" type="button" aria-label="Ask Flora about data science and AI" data-chat-prompt="Tell me about data science and AI careers and which degrees can lead there.">→</button>
+              </article>
+
+              <article class="opportunity-card" id="cybersecurity">
+                <span class="opportunity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M24 5 40 11v11c0 10-6 17-16 21C14 39 8 32 8 22V11z"></path><rect x="17" y="21" width="14" height="11" rx="2"></rect><path d="M20 21v-4a4 4 0 0 1 8 0v4m-4 4v3"></path></svg>
+                </span>
+                <span class="opportunity-copy"><strong>Cybersecurity</strong><small>Protect and secure the digital world.</small></span>
+                <button class="opportunity-arrow" type="button" aria-label="Ask Flora about cybersecurity" data-chat-prompt="What should I study after matric if I want a career in cybersecurity?">→</button>
+              </article>
+
+              <article class="opportunity-card" id="cloud-computing">
+                <span class="opportunity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M13 36h23a9 9 0 0 0 1-18 14 14 0 0 0-27-2 10 10 0 0 0 3 20z"></path><path d="m18 27 6-6 6 6m-6-6v15"></path></svg>
+                </span>
+                <span class="opportunity-copy"><strong>Cloud Computing</strong><small>Build the future in the cloud.</small></span>
+                <button class="opportunity-arrow" type="button" aria-label="Ask Flora about cloud computing" data-chat-prompt="What degrees and skills can help me pursue cloud computing after matric?">→</button>
+              </article>
+
+              <article class="opportunity-card" id="engineering">
+                <span class="opportunity-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M7 25a17 17 0 0 1 34 0H7zM5 25h38v5H5z"></path><path d="M12 30v5h24v-5m-12-22v5m-9-2 3 5m15-5-3 5"></path></svg>
+                </span>
+                <span class="opportunity-copy"><strong>Engineering</strong><small>Design, innovate, and build a better tomorrow.</small></span>
+                <button class="opportunity-arrow" type="button" aria-label="Ask Flora about engineering" data-chat-prompt="What engineering fields and study paths should I explore after matric?">→</button>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <section class="dashboard-card disciplines-panel" id="popular-disciplines" aria-labelledby="disciplinesTitle">
+          <header class="dashboard-panel-heading disciplines-panel-heading">
+            <span class="panel-heading-icon disciplines-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"></path><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8m-8 4h8"></path></svg>
+            </span>
+            <div class="discipline-heading-copy">
+              <h2 id="disciplinesTitle">Study Options &amp; Popular Disciplines After Matric</h2>
+              <p>Compare academic, Cambridge, technical, vocational, and online routes before choosing a field.</p>
+            </div>
+            <span class="discipline-count">{{ study_streams|length }} routes | 6 fields</span>
+          </header>
+
+          <h3 class="study-routes-heading">Choose a study route</h3>
+          <div class="study-route-grid" id="study-routes" aria-label="Study routes after Matric">
+            {% if study_streams %}
+              {% for stream in study_streams %}
+                <article class="study-route-card">
+                  <div class="study-route-copy">
+                    <span class="study-route-label">{{ stream.matric_group }}</span>
+                    <h3>{{ stream.stream_name }}</h3>
+                    <p><strong>Subjects:</strong> {{ stream.subjects }}</p>
+                    <p><strong>Further study:</strong> {{ stream.degree_pathways }}</p>
+                    <p><strong>Career scope:</strong> {{ stream.career_scope }}</p>
+                    <div class="study-route-actions">
+                      <button class="study-route-ask" type="button" data-chat-prompt="Tell me about {{ stream.stream_name }}: subjects, pathways, and career scope.">Ask Flora <span aria-hidden="true">→</span></button>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            {% else %}
+              <p class="news-empty-state">No study streams are available right now.</p>
+            {% endif %}
+          </div>
+
+          <h3 class="disciplines-subheading">Fields students and families often explore</h3>
+          <div class="disciplines-grid">
+            <article class="discipline-card">
+              <img src="{{ url_for('static', filename='discipline-medical.jpg') }}" alt="Doctor reviewing a phone with a stethoscope" loading="lazy" decoding="async">
+              <div class="discipline-card-body">
+                <span class="discipline-category">Pre-Medical</span>
+                <h3>Medical &amp; Allied Health</h3>
+                <p>Explore medicine, dentistry, pharmacy, nursing, and allied-health pathways.</p>
+                <button class="discipline-ask" type="button" data-chat-prompt="What subjects and study paths should I consider after matric for medicine or allied health?">Ask Flora <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+
+            <article class="discipline-card">
+              <img src="{{ url_for('static', filename='discipline-computing.jpg') }}" alt="Students working together on laptops" loading="lazy" decoding="async">
+              <div class="discipline-card-body">
+                <span class="discipline-category">ICS &amp; Computing</span>
+                <h3>Computer Science &amp; IT</h3>
+                <p>Build foundations for computing, software development, IT, and data-focused degrees.</p>
+                <button class="discipline-ask" type="button" data-chat-prompt="What can I study after matric if I am interested in computer science and IT?">Ask Flora <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+
+            <article class="discipline-card">
+              <img src="{{ url_for('static', filename='discipline-engineering.jpg') }}" alt="Technician working on electronic equipment" loading="lazy" decoding="async">
+              <div class="discipline-card-body">
+                <span class="discipline-category">Pre-Engineering</span>
+                <h3>Engineering &amp; Technology</h3>
+                <p>Consider civil, electrical, mechanical, and other engineering fields.</p>
+                <button class="discipline-ask" type="button" data-chat-prompt="What engineering study paths and subject choices should I explore after matric?">Ask Flora <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+
+            <article class="discipline-card">
+              <img src="{{ url_for('static', filename='discipline-business.jpg') }}" alt="Business analytics displayed on a laptop" loading="lazy" decoding="async">
+              <div class="discipline-card-body">
+                <span class="discipline-category">I.Com &amp; Business</span>
+                <h3>Business &amp; Commerce</h3>
+                <p>Explore accounting, finance, management, marketing, and entrepreneurship.</p>
+                <button class="discipline-ask" type="button" data-chat-prompt="Which commerce or business study paths can I choose after matric?">Ask Flora <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+
+            <article class="discipline-card">
+              <img src="{{ url_for('static', filename='discipline-law.jpg') }}" alt="Lady Justice statue representing legal studies" loading="lazy" decoding="async">
+              <div class="discipline-card-body">
+                <span class="discipline-category">Humanities &amp; Society</span>
+                <h3>Law &amp; Social Sciences</h3>
+                <p>Learn about pathways in law, psychology, economics, and public service.</p>
+                <button class="discipline-ask" type="button" data-chat-prompt="What subjects after matric can lead toward law or social sciences?">Ask Flora <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+
+            <article class="discipline-card">
+              <img src="{{ url_for('static', filename='discipline-design.jpg') }}" alt="Creative sketching in a design notebook" loading="lazy" decoding="async">
+              <div class="discipline-card-body">
+                <span class="discipline-category">Creative Studies</span>
+                <h3>Design &amp; Digital Media</h3>
+                <p>Explore visual communication, animation, digital media, and design programs.</p>
+                <button class="discipline-ask" type="button" data-chat-prompt="What creative design or digital media fields could I explore after matric?">Ask Flora <span aria-hidden="true">→</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-card disciplines-panel" id="college-directory" aria-labelledby="collegeDirectoryTitle">
+          <header class="dashboard-panel-heading disciplines-panel-heading">
+            <span class="panel-heading-icon disciplines-heading-icon" aria-hidden="true">⌂</span>
+            <div class="discipline-heading-copy">
+              <h2 id="collegeDirectoryTitle">College Directory</h2>
+              <p>Institutions managed by CareerFinder AI administrators.</p>
+            </div>
+          </header>
+          <div class="study-route-grid">
+            {% for college in colleges %}
+              <article class="study-route-card">
+                <div class="study-route-copy">
+                  <span class="study-route-label">{{ college.sector }} · {{ college.province }}</span>
+                  <h3>{{ college.name }}</h3>
+                  <p>{{ college.city }}{% if college.description %} · {{ college.description }}{% endif %}</p>
+                  {% if college.website_url and college.website_url.startswith('http') %}
+                    <a class="study-route-source" href="{{ college.website_url }}" target="_blank" rel="noopener noreferrer">Official website ↗</a>
+                  {% endif %}
+                </div>
+              </article>
+            {% else %}
+              <p class="news-empty-state">College directory updates will appear here.</p>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="dashboard-cta" id="dashboard-cta" aria-label="Explore careers">
+          <span class="cta-rocket" aria-hidden="true">
+            <svg viewBox="0 0 56 56"><path d="M32 8c8-5 15-4 15-4s1 7-4 15L29 33l-9-9z"></path><path d="m20 24-9 2-6 8 15-1m9 0-2 9-8 6 1-15m3-11 7-7m7 0h.1M19 36l-5 5m17-35c-2 6-1 12 4 17m-22 8c-3 1-5 4-5 8 4 0 7-2 8-5"></path></svg>
+          </span>
+          <div class="cta-copy">
+            <h2>Explore Your Dream Career with <span>CareerFinder AI</span></h2>
+            <p>Get personalized guidance, discover the best degree options, and unlock new opportunities.</p>
+          </div>
+          <a class="cta-button" href="#career-opportunities">Start Exploring <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+    </main>
+
+    <button class="flora-launcher" id="floraLauncher" type="button" aria-controls="career-chat" aria-expanded="false" aria-label="Open chat with Flora">
+      <span class="flora-launcher-label">I'm Flora</span>
+      <span class="flora-launcher-avatar"><img src="{{ url_for('static', filename='flora.png') }}" alt="" aria-hidden="true"></span>
+    </button>
+    <div class="chat-backdrop" id="chatBackdrop" hidden></div>
+    <aside class="chat-widget" id="career-chat" aria-label="Chat with Flora AI" aria-hidden="true" hidden>
+      <div class="chat-header">
+        <img class="flora-avatar" src="{{ url_for('static', filename='flora.png') }}" alt="Flora's face">
+        <div class="chat-title"><strong>Flora AI</strong><span><i class="online-dot"></i> Online and ready to help</span></div>
+        <div class="chat-header-controls">
+          <button class="chat-icon-button chat-mute" type="button" aria-label="Mute Flora's voice" aria-pressed="false" title="Mute Flora's voice">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
+              <path class="speaker-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path>
+              <path class="mute-slash" d="m16 9 5 6m0-6-5 6"></path>
+            </svg>
+          </button>
+          <button class="chat-icon-button chat-expand" type="button" aria-label="Expand chat" aria-pressed="false" title="Expand chat">
+            <svg class="chat-icon-maximize" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m0-4 6 6m6-6h4v4m0-4-6 6M4 16v4h4m-4 0 6-6m10 2v4h-4m4 0-6-6"></path></svg>
+            <svg class="chat-icon-restore" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m0 0 6-6m5 17v-5h5m0 0-6 6M4 15v5h5m0 0-6-6m17-5V4h-5m0 0 6 6"></path></svg>
+          </button>
+          <button class="chat-icon-button chat-close" type="button" aria-label="Close chat" title="Close chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-content">
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-error" id="chatError" role="status"></div>
+        <form class="chat-form" id="chatForm">
+          <label class="sr-only" for="chatInput">Message Flora</label>
+          <input id="chatInput" type="text" placeholder="Ask Flora anything..." autocomplete="off">
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="chat-disclaimer">Flora is here to help you find your way ✨</p>
+      </div>
+    </aside>
+    <script src="{{ url_for('static', filename='script.js', v='15') }}"></script>
+  </body>
+</html>

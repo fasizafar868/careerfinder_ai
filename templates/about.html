@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a3b">
+    <meta name="description" content="Meet Flora, your AI career companion, and discover how CareerFinder AI helps Pakistani students plan their next step.">
+    <title>About CareerFinder AI | Meet Flora</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='careerfinder-logo.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='22') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css', v='14') }}">
+  </head>
+  <body class="dashboard-page about-page">
+    <header class="site-header dashboard-header">
+      <a class="brand dashboard-brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('home') }}" aria-label="CareerFinder AI home">
+        <img class="brand-mark" src="{{ url_for('static', filename='careerfinder-logo.svg') }}" alt="" aria-hidden="true">
+        <span>CareerFinder <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="dashboard-nav" aria-label="Main navigation">
+        <a class="dashboard-nav-link" href="{{ url_for('dashboard') if session.get('user_id') else url_for('home') }}">Home</a>
+        <a class="dashboard-nav-link" href="{{ url_for('news') }}">News &amp; Updates</a>
+        <a class="dashboard-nav-link active" href="{{ url_for('about') }}" aria-current="page">About</a>
+      </nav>
+      <div class="dashboard-right">
+        {% if session.get('user_id') %}
+          <div class="dashboard-user">
+            <span>Welcome, <strong>{{ session.get('user_name', 'Student') }}</strong></span>
+            <form action="{{ url_for('logout') }}" method="post">
+              <button class="dashboard-logout" type="submit">Logout</button>
+            </form>
+          </div>
+          <a class="dashboard-start" href="{{ url_for('dashboard') }}#study-routes">Explore paths <span aria-hidden="true">→</span></a>
+        {% else %}
+          <a class="dashboard-nav-link" href="{{ url_for('login') }}">Login</a>
+          <a class="dashboard-start" href="{{ url_for('signup') }}">Get started <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="about-main">
+      <section class="about-hero" aria-labelledby="aboutHeroTitle">
+        <div class="about-hero-glow about-hero-glow-one" aria-hidden="true"></div>
+        <div class="about-hero-glow about-hero-glow-two" aria-hidden="true"></div>
+        <div class="about-hero-copy">
+          <span class="about-eyebrow"><span aria-hidden="true">✦</span> A brighter way to choose your future</span>
+          <h1 id="aboutHeroTitle">Meet Flora:<br><span>Your AI career companion</span></h1>
+          <p>Big dreams deserve a clear next step. Flora helps Pakistani students explore study paths, find opportunities and move forward with confidence.</p>
+          <div class="about-hero-actions">
+            <a class="about-button about-button-primary" href="{{ url_for('signup') if not session.get('user_id') else url_for('dashboard') }}">Start exploring <span aria-hidden="true">→</span></a>
+            <a class="about-text-link" href="#about-video">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="about-trust-line"><span class="about-live-dot" aria-hidden="true"></span> Thoughtful guidance, made for your journey</div>
+        </div>
+        <div class="about-hero-art" aria-label="Flora, your AI career companion">
+          <div class="about-orbit about-orbit-outer" aria-hidden="true"></div>
+          <div class="about-orbit about-orbit-inner" aria-hidden="true"></div>
+          <div class="about-flora-halo" aria-hidden="true"></div>
+          <img class="about-flora-image" src="{{ url_for('static', filename='flora.png') }}" alt="Flora, the CareerFinder AI guide">
+          <div class="about-float-card about-float-card-top"><span class="about-float-icon" aria-hidden="true">✦</span><span><strong>Here for your next step</strong><small>Personalized guidance</small></span></div>
+          <div class="about-float-card about-float-card-bottom"><span class="about-float-check" aria-hidden="true">✓</span><span><strong>Your goals, your pace</strong><small>Explore with confidence</small></span></div>
+          <span class="about-spark about-spark-one" aria-hidden="true">✦</span>
+          <span class="about-spark about-spark-two" aria-hidden="true">✧</span>
+        </div>
+        <a class="about-scroll-cue" href="#about-video"><span aria-hidden="true"></span> Scroll to explore</a>
+      </section>
+
+      <section class="about-video-section" id="about-video" aria-labelledby="aboutVideoTitle">
+        <div class="about-section-heading">
+          <span class="about-section-kicker">Meet Flora in motion</span>
+          <h2 id="aboutVideoTitle">A friendlier guide to what comes next.</h2>
+          <p>Watch Flora introduce CareerFinder AI and the support it offers students in Pakistan.</p>
+        </div>
+        <div class="about-video-layout">
+          <div class="about-video-column">
+            <div class="about-video-frame{% if promotional_video_url %} about-video-frame-embed{% else %} about-video-frame-local{% endif %}">
+              {% if promotional_video_url %}
+                <iframe src="{{ promotional_video_url }}" title="Meet Flora and CareerFinder AI" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              {% else %}
+                <video class="about-video-media" controls muted preload="metadata" playsinline poster="{{ url_for('static', filename='flora.png') }}" aria-label="Meet Flora and CareerFinder AI">
+                  <source src="{{ url_for('static', filename='fiora ai vedio about.mp4') }}" type="video/mp4">
+                  Your browser does not support MP4 video playback.
+                </video>
+              {% endif %}
+              <span class="about-video-corner about-video-corner-tl" aria-hidden="true"></span>
+              <span class="about-video-corner about-video-corner-br" aria-hidden="true"></span>
+            </div>
+            {% if not promotional_video_url %}
+              <p class="about-video-status" id="aboutVideoStatus" aria-live="polite">Autoplay starts muted when the video is visible. Use the player controls to turn sound on.</p>
+            {% endif %}
+          </div>
+
+          <aside class="about-video-story" aria-labelledby="aboutVideoStoryTitle">
+            <img class="about-video-story-image" src="{{ url_for('static', filename='dashboard-campus.jpg') }}" alt="" aria-hidden="true" loading="lazy">
+            <div class="about-video-story-shade" aria-hidden="true"></div>
+            <div class="about-video-story-content">
+              <span class="about-video-story-label"><span aria-hidden="true">✦</span> For students in Pakistan</span>
+              <h3 id="aboutVideoStoryTitle">Your next chapter starts with one clear step.</h3>
+              <p>Explore what comes after Matric with friendly guidance, practical study options and opportunities gathered in one place.</p>
+              <ul class="about-video-story-points">
+                <li><span aria-hidden="true">01</span>Find a study path that fits you</li>
+                <li><span aria-hidden="true">02</span>Keep up with admissions and scholarships</li>
+                <li><span aria-hidden="true">03</span>Ask Flora whenever you need direction</li>
+              </ul>
+              <a class="about-video-story-link" href="{{ url_for('news') }}">Explore student opportunities <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="about-video-story-orbit about-video-story-orbit-one" aria-hidden="true"></span>
+            <span class="about-video-story-orbit about-video-story-orbit-two" aria-hidden="true"></span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="about-mission" aria-labelledby="aboutMissionTitle">
+        <div class="about-mission-mark" aria-hidden="true"><span>✦</span></div>
+        <div class="about-mission-copy">
+          <span class="about-section-kicker">Our mission</span>
+          <h2 id="aboutMissionTitle">Make the path after Matric feel a little less uncertain.</h2>
+          <p>We bring guidance, study options and current opportunities into one welcoming place—so every student can take their next step with more clarity and confidence.</p>
+        </div>
+        <div class="about-mission-values" aria-label="Our values">
+          <span><i aria-hidden="true">01</i> Clarity</span>
+          <span><i aria-hidden="true">02</i> Opportunity</span>
+          <span><i aria-hidden="true">03</i> Encouragement</span>
+        </div>
+      </section>
+
+      <section class="about-features" aria-labelledby="aboutFeaturesTitle">
+        <div class="about-section-heading">
+          <span class="about-section-kicker">Made to help you move forward</span>
+          <h2 id="aboutFeaturesTitle">A calmer way to figure out what’s next.</h2>
+        </div>
+        <div class="about-feature-grid">
+          <article class="about-feature-card">
+            <span class="about-feature-icon about-feature-icon-ai" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4a8 8 0 0 0-5.8 13.5A5.5 5.5 0 0 0 9 21v2h14v-2a5.5 5.5 0 0 0-1.2-3.5A8 8 0 0 0 16 4Z"></path><path d="M12 27h8M13 11h.01M19 11h.01M13 16c1.7 1.5 4.3 1.5 6 0"></path><path d="m24 5 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"></path></svg></span>
+            <span class="about-feature-number">01 / GUIDANCE</span>
+            <h3>AI-powered guidance</h3>
+            <p>Ask Flora questions, explore study options and get helpful direction shaped around what matters to you.</p>
+            <span class="about-feature-link">A friendly guide, whenever you need one <span aria-hidden="true">↗</span></span>
+          </article>
+          <article class="about-feature-card">
+            <span class="about-feature-icon about-feature-icon-news" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 5h16a2 2 0 0 1 2 2v20H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"></path><path d="M9 10h13M9 15h13M9 20h8M5 24a3 3 0 0 0 3 3"></path><path d="m23 4 1.2 2.8L27 8l-2.8 1.2L23 12l-1.2-2.8L19 8l2.8-1.2L23 4Z"></path></svg></span>
+            <span class="about-feature-number">02 / OPPORTUNITIES</span>
+            <h3>Real-time news &amp; scholarships</h3>
+            <p>Keep up with admissions, scholarships, internships, diplomas and other opportunities for students in Pakistan.</p>
+            <a class="about-feature-link" href="{{ url_for('news') }}">Explore student news <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="about-feature-card">
+            <span class="about-feature-icon about-feature-icon-trust" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 4 10 4v7c0 6.2-4 10.4-10 13-6-2.6-10-6.8-10-13V8l10-4Z"></path><path d="m11 16 3.2 3.2L21 12.5"></path></svg></span>
+            <span class="about-feature-number">03 / TRUST</span>
+            <h3>Secure &amp; verified</h3>
+            <p>Find useful information in one place, with clear source links so you can check details and make informed decisions.</p>
+            <span class="about-feature-link">Your choices stay yours <span aria-hidden="true">✦</span></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-creator" aria-labelledby="aboutCreatorTitle">
+        <div class="about-creator-mark" aria-hidden="true"><span>CF</span><i></i><i></i><i></i></div>
+        <div class="about-creator-copy">
+          <span class="about-section-kicker">The person behind the platform</span>
+          <h2 id="aboutCreatorTitle">Designed &amp; developed by<br><span>Muhammad Faseeh</span></h2>
+          <p>CareerFinder AI is built with one simple belief: every student deserves a little more clarity, encouragement and access to opportunity while planning what comes next.</p>
+        </div>
+        <span class="about-creator-spark" aria-hidden="true">✦</span>
+      </section>
+    </main>
+
+    <footer class="about-footer">
+      <a class="brand dashboard-brand" href="{{ url_for('home') }}" aria-label="CareerFinder AI home">
+        <img class="brand-mark" src="{{ url_for('static', filename='careerfinder-logo.svg') }}" alt="" aria-hidden="true">
+        <span>CareerFinder <span class="brand-ai">AI</span></span>
+      </a>
+      <p>Helping you find your next bright step.</p>
+      <a href="{{ url_for('home') }}">Back to home <span aria-hidden="true">↑</span></a>
+    </footer>
+    {% if not promotional_video_url %}
+      <script>
+        const aboutVideo = document.querySelector(".about-video-media");
+        const aboutVideoStatus = document.querySelector("#aboutVideoStatus");
+
+        if (aboutVideo && aboutVideoStatus) {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            aboutVideoStatus.textContent = "Press play to watch Flora's introduction.";
+          } else if ("IntersectionObserver" in window) {
+            const aboutVideoObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && aboutVideo.paused) {
+                  aboutVideo.muted = true;
+                  aboutVideo.play().catch(() => {
+                    aboutVideoStatus.textContent = "Autoplay is unavailable in this browser. Press play to start the video.";
+                  });
+                } else if (!entry.isIntersecting) {
+                  aboutVideo.pause();
+                }
+              });
+            }, { threshold: 0.35 });
+
+            aboutVideoObserver.observe(aboutVideo);
+          } else {
+            aboutVideoStatus.textContent = "Press play to watch Flora's introduction.";
+          }
+        }
+      </script>
+    {% endif %}
+  </body>
+</html>

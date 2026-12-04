@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a3b">
+    <meta name="description" content="The latest post-Matric admissions, scholarships, entry tests, and career opportunities in Pakistan.">
+    <title>News &amp; Updates | CareerFinder AI</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='careerfinder-logo.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='15') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css', v='14') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='news.css', v='15') }}">
+  </head>
+  <body class="dashboard-page news-page">
+    <header class="site-header dashboard-header">
+      <a class="brand dashboard-brand" href="{{ url_for('dashboard') }}" aria-label="CareerFinder AI dashboard">
+        <img class="brand-mark" src="{{ url_for('static', filename='careerfinder-logo.svg') }}" alt="" aria-hidden="true">
+        <span>CareerFinder <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="dashboard-nav" aria-label="Main navigation">
+        <a class="dashboard-nav-link" href="{{ url_for('dashboard') }}">Home</a>
+        <details class="dashboard-dropdown">
+          <summary class="dashboard-nav-link">
+            Explore Degrees
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"></path></svg>
+          </summary>
+          <div class="dashboard-dropdown-menu">
+            <a href="{{ url_for('dashboard') }}#study-routes">Study Routes After Matric</a>
+            <a href="{{ url_for('dashboard') }}#popular-disciplines">Popular Disciplines</a>
+            <a href="{{ url_for('dashboard') }}#career-opportunities">Career Opportunities</a>
+          </div>
+        </details>
+        <a class="dashboard-nav-link active" href="{{ url_for('news') }}" aria-current="page">News &amp; Updates</a>
+        <a class="dashboard-nav-link" href="{{ url_for('about') }}">About</a>
+      </nav>
+
+      <div class="dashboard-right">
+        <div class="dashboard-user">
+          <span>Welcome, <strong>{{ user_name }}</strong></span>
+          <form action="{{ url_for('logout') }}" method="post">
+            <button class="dashboard-logout" type="submit">Logout</button>
+          </form>
+        </div>
+        {% if session.get('is_admin') is sameas true and session.get('user_email', '')|lower == 'fasizafar868@gmail.com' %}
+          <a class="dashboard-admin" href="{{ url_for('admin_dashboard') }}" aria-label="Admin Dashboard">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 5v4c0 4.4-2.8 7.3-7 9-4.2-1.7-7-4.6-7-9V5z"></path><path d="m7 10 2 2 4-4"></path></svg>
+            Admin Dashboard
+          </a>
+        {% endif %}
+        <a class="dashboard-start" href="{{ url_for('dashboard') }}#study-routes">Get Started <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="news-hero" aria-labelledby="newsHeroTitle">
+        <div class="news-hero-copy">
+          <span class="news-hero-eyebrow">CareerFinder AI · Student bulletin</span>
+          <h1 id="newsHeroTitle">Post-Matric Studies <span>News &amp; Updates</span></h1>
+          <p>Latest announcements, admissions, scholarships and opportunities for Matric pass students in Pakistan.</p>
+        </div>
+      </section>
+
+      <section class="news-browser" aria-label="Browse news">
+        <div class="news-toolbar">
+          <div class="news-filter-list" role="group" aria-label="Filter news by category">
+            <button class="news-filter is-active" type="button" data-category="all" aria-pressed="true">All News</button>
+            <button class="news-filter" type="button" data-category="admissions" aria-pressed="false">Admissions</button>
+            <button class="news-filter" type="button" data-category="scholarships" aria-pressed="false">Scholarships</button>
+            <button class="news-filter" type="button" data-category="internships" aria-pressed="false">Internships</button>
+            <button class="news-filter" type="button" data-category="diplomas &amp; training" aria-pressed="false">Diplomas &amp; Training</button>
+            <button class="news-filter" type="button" data-category="entry tests" aria-pressed="false">Entry Tests</button>
+          </div>
+          <label class="news-search">
+            <span class="sr-only">Search post-Matric news</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="newsSearch" type="search" placeholder="Search Post-Matric News..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="news-layout">
+          <section class="news-card-grid" aria-label="Latest news">
+            {% for item in news_items %}
+              <article class="news-card" data-category="{{ item.category|lower }}">
+                <button class="news-card-cover" type="button" aria-expanded="false" aria-label="Toggle article details for {{ item.title }}">
+                  {% if item.image_url or item.commons_image_url %}
+                    <img class="news-card-image" src="{{ item.image_url or item.commons_image_url }}" data-fallback-src="{{ item.commons_image_url if item.image_url and item.commons_image_url else '' }}" alt="" loading="lazy" decoding="async">
+                  {% endif %}
+                  <span class="news-cover-placeholder" {% if item.image_url or item.commons_image_url %}hidden{% endif %} aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="6"></rect><circle cx="18" cy="19" r="3"></circle><path d="m9 35 10-10 7 7 5-5 8 8"></path></svg>
+                    <span>Story photo unavailable</span>
+                  </span>
+                  <span class="news-cover-category">{{ item.category }}</span>
+                  <span class="news-cover-action"><span class="news-cover-label">Preview story</span><span class="news-cover-indicator" aria-hidden="true">＋</span></span>
+                </button>
+                <div class="news-card-content">
+                  <h2>{{ item.title }}</h2>
+                  <p class="news-card-summary">{{ item.description }}</p>
+                  {% if item.image_url and item.url %}
+                    <small class="commons-image-credit news-card-photo-credit">
+                      <a class="news-story-photo-credit" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Story photo · {{ item.source }}</a>
+                      {% if item.commons_image_url and item.commons_image_page_url %}
+                        <span class="news-commons-photo-credit" hidden>
+                          · <a href="{{ item.commons_image_page_url }}" target="_blank" rel="noopener noreferrer">Photo: {{ item.commons_image_credit }}</a>
+                          {% if item.commons_image_license_url %}
+                            · <a href="{{ item.commons_image_license_url }}" target="_blank" rel="noopener noreferrer">{{ item.commons_image_license }}</a>
+                          {% else %}
+                            · {{ item.commons_image_license }}
+                          {% endif %}
+                        </span>
+                      {% endif %}
+                    </small>
+                  {% elif item.commons_image_url and item.commons_image_page_url %}
+                    <small class="commons-image-credit news-card-photo-credit">
+                      <a href="{{ item.commons_image_page_url }}" target="_blank" rel="noopener noreferrer">Photo: {{ item.commons_image_credit }}</a>
+                      {% if item.commons_image_license_url %}
+                        · <a href="{{ item.commons_image_license_url }}" target="_blank" rel="noopener noreferrer">{{ item.commons_image_license }}</a>
+                      {% else %}
+                        · {{ item.commons_image_license }}
+                      {% endif %}
+                    </small>
+                  {% endif %}
+                  <div class="news-card-details" hidden>
+                    <p class="news-card-description">{{ item.description }}</p>
+                    <div class="news-card-meta">
+                      <span><span aria-hidden="true">▦</span> {{ item.date }}</span>
+                      <span><span aria-hidden="true">◉</span> {{ item.views }}</span>
+                    </div>
+                    <a class="news-read-more" href="{{ url_for('read_news_article', article_id=item.article_id) }}">Read Article <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+            <p class="news-empty-state" id="newsEmptyState" hidden>No news matched your search. Try another keyword or category.</p>
+          </section>
+
+          <aside class="news-sidebar" aria-label="News resources">
+            <section class="important-dates" aria-labelledby="importantDatesTitle">
+              <div class="sidebar-title">
+                <span class="sidebar-title-icon" aria-hidden="true">◷</span>
+                <h2 id="importantDatesTitle">Important Dates</h2>
+              </div>
+              {% if top_news %}
+                <ol class="date-timeline">
+                  {% for article in top_news %}
+                    <li>
+                      <a class="important-date-link" href="{{ url_for('read_news_article', article_id=article.id) }}">
+                        <time{% if article.published_date %} datetime="{{ article.published_date.strftime('%Y-%m-%d') }}"{% endif %}>{{ article.published_date.strftime('%b %d') if article.published_date else 'Date unavailable' }}</time>
+                        <span>{{ article.title|truncate(72, True, '…', 0) }}</span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ol>
+                <p class="date-note">Check each article for deadlines and official details.</p>
+              {% else %}
+                <p class="date-empty-state">No recent updates available. Check back later.</p>
+              {% endif %}
+            </section>
+
+            <section class="quick-links" aria-labelledby="quickLinksTitle">
+              <h2 id="quickLinksTitle">Quick Links</h2>
+              <a href="https://www.hec.gov.pk/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> HEC Official Website <span aria-hidden="true">↗</span></a>
+              <a href="https://www.pgc.edu/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Punjab Colleges <span aria-hidden="true">↗</span></a>
+              <a href="https://www.peef.org.pk/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Scholarship Portal <span aria-hidden="true">↗</span></a>
+              <a href="https://www.hec.gov.pk/english/services/students/etc/Pages/default.aspx" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Entry Test Info <span aria-hidden="true">↗</span></a>
+            </section>
+          </aside>
+        </div>
+
+        <section class="news-bottom-banner" aria-label="Explore study options">
+          <div class="news-bottom-banner-content">
+            <span class="news-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="m3 11 13-7 13 7-13 7-13-7Z"></path><path d="M8 14v7c4 4 12 4 16 0v-7M29 11v9"></path></svg>
+            </span>
+            <div class="news-banner-copy">
+              <span class="news-banner-eyebrow">Make your next move count</span>
+              <h2>Your future starts after Matric</h2>
+              <p>Explore admissions, scholarships and study paths built around your goals.</p>
+            </div>
+          </div>
+          <a href="{{ url_for('dashboard') }}#study-routes">Explore study paths <span aria-hidden="true">→</span></a>
+        </section>
+      </section>
+    </main>
+
+    <button class="flora-launcher" id="floraLauncher" type="button" aria-controls="career-chat" aria-expanded="false" aria-label="Open chat with Flora">
+      <span class="flora-launcher-label">Hi! I'm Flora, How can I help you?</span>
+      <span class="flora-launcher-avatar"><img src="{{ url_for('static', filename='flora.png') }}" alt="" aria-hidden="true"></span>
+    </button>
+    <div class="chat-backdrop" id="chatBackdrop" hidden></div>
+    <aside class="chat-widget" id="career-chat" aria-label="Chat with Flora AI" aria-hidden="true" hidden>
+      <div class="chat-header">
+        <img class="flora-avatar" src="{{ url_for('static', filename='flora.png') }}" alt="Flora's face">
+        <div class="chat-title"><strong>Flora AI</strong><span><i class="online-dot"></i> Online and ready to help</span></div>
+        <div class="chat-header-controls">
+          <button class="chat-icon-button chat-mute" type="button" aria-label="Mute Flora's voice" aria-pressed="false" title="Mute Flora's voice">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
+              <path class="speaker-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path>
+              <path class="mute-slash" d="m16 9 5 6m0-6-5 6"></path>
+            </svg>
+          </button>
+          <button class="chat-icon-button chat-expand" type="button" aria-label="Expand chat" aria-pressed="false" title="Expand chat">
+            <svg class="chat-icon-maximize" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m0-4 6 6m6-6h4v4m0-4-6 6M4 16v4h4m-4 0 6-6m10 2v4h-4m4 0-6-6"></path></svg>
+            <svg class="chat-icon-restore" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m0 0 6-6m5 17v-5h5m0 0-6 6M4 15v5h5m0 0-6-6m17-5V4h-5m0 0 6 6"></path></svg>
+          </button>
+          <button class="chat-icon-button chat-close" type="button" aria-label="Close chat" title="Close chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-content">
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-error" id="chatError" role="status"></div>
+        <form class="chat-form" id="chatForm">
+          <label class="sr-only" for="chatInput">Message Flora</label>
+          <input id="chatInput" type="text" placeholder="Ask Flora anything..." autocomplete="off">
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="chat-disclaimer">Flora is here to help you find your way ✨</p>
+      </div>
+    </aside>
+    <script src="{{ url_for('static', filename='script.js', v='17') }}"></script>
+    <script src="{{ url_for('static', filename='news.js', v='4') }}" defer></script>
+  </body>
+</html>

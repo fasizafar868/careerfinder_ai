@@ -1,0 +1,38 @@
+{% extends "admin_base.html" %}
+{% block title %}College Management{% endblock %}
+{% block content %}
+<div class="admin-content admin-management">
+  <header class="management-heading"><div><span class="admin-eyebrow">Institution directory</span><h1>College Management</h1><p>Maintain institutions available to students and Flora's campus guidance.</p></div><a class="admin-primary-button" href="#college-form">＋ Add College</a></header>
+  <section class="admin-panel form-panel" id="college-form">
+    <header class="admin-panel-heading"><div><span class="panel-heading-symbol">＋</span><h2>Add College</h2></div></header>
+    <form class="admin-form-grid" method="post" action="{{ url_for('admin_manage_colleges') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add">
+      <label>College name<input name="name" maxlength="200" required></label><label>City<input name="city" maxlength="120" required></label>
+      <label>Province / Territory<input name="province" maxlength="120" required></label><label>Sector<select name="sector"><option>Public</option><option>Private</option><option>Other</option></select></label>
+      <label>Description<textarea name="description" rows="2"></textarea></label><label>Official website<input name="website_url" type="url" maxlength="768" placeholder="https://"></label>
+      <div class="form-actions"><button class="admin-primary-button" type="submit">Add college</button></div>
+    </form>
+  </section>
+  <section class="admin-panel table-panel">
+    <header class="admin-panel-heading"><div><span class="panel-heading-symbol">⌂</span><h2>College Directory</h2></div><span class="table-count">{{ colleges|length }} institutions</span></header>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>College</th><th>Location</th><th>Sector</th><th>Website</th><th>Manage</th></tr></thead><tbody>
+      {% for college in colleges %}
+      <tr><td><strong>{{ college.name }}</strong><small>{{ college.description or '' }}</small></td><td>{{ college.city }}, {{ college.province }}</td><td><span class="table-chip">{{ college.sector }}</span></td><td>{% if college.website_url %}<a class="table-url" href="{{ college.website_url }}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>{% else %}Not provided{% endif %}</td>
+        <td class="table-actions">
+          <details class="inline-edit"><summary class="table-action-button">Edit</summary>
+            <form class="inline-edit-form admin-form-grid" method="post" action="{{ url_for('admin_manage_colleges') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update"><input type="hidden" name="college_id" value="{{ college.id }}">
+              <label>Name<input name="name" maxlength="200" value="{{ college.name }}" required></label><label>City<input name="city" maxlength="120" value="{{ college.city }}" required></label>
+              <label>Province<input name="province" maxlength="120" value="{{ college.province }}" required></label><label>Sector<select name="sector">{% for sector in ['Public', 'Private', 'Other'] %}<option {{ 'selected' if college.sector == sector else '' }}>{{ sector }}</option>{% endfor %}</select></label>
+              <label>Description<textarea name="description" rows="2">{{ college.description or '' }}</textarea></label><label>Website<input name="website_url" type="url" maxlength="768" value="{{ college.website_url or '' }}"></label>
+              <div class="form-actions"><button class="admin-primary-button" type="submit">Save changes</button></div>
+            </form>
+          </details>
+          <form method="post" action="{{ url_for('admin_delete_college', college_id=college.id) }}" onsubmit="return confirm('Delete this college?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="table-action-button table-delete" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      {% else %}<tr><td class="table-empty" colspan="5">No colleges have been added.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>
+{% endblock %}

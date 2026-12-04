@@ -1,0 +1,15 @@
+{% extends "admin_base.html" %}
+{% block title %}Flora Chat Logs{% endblock %}
+{% block content %}
+<div class="admin-content admin-management">
+  <header class="management-heading"><div><span class="admin-eyebrow">Flora AI · Conversation review</span><h1>Chat Logs</h1><p>Review saved student questions and Flora's responses.</p></div><span class="table-count">{{ chat_logs|length }} conversations shown</span></header>
+  <section class="admin-panel table-panel">
+    <form class="log-search" method="get" action="{{ url_for('admin_chat_logs') }}"><input type="search" name="q" value="{{ query }}" placeholder="Search questions or responses..." aria-label="Search chat logs"><button class="admin-primary-button" type="submit">Search</button>{% if query %}<a href="{{ url_for('admin_chat_logs') }}">Clear</a>{% endif %}</form>
+    <div class="admin-table-wrap"><table class="admin-table chat-log-table"><thead><tr><th>Student</th><th>User Question</th><th>Flora's Response</th><th>Timestamp</th></tr></thead><tbody>
+      {% for log in chat_logs %}
+      <tr><td><strong>{{ log.user_name }}</strong></td><td>{{ log.user_question }}</td><td>{{ log.flora_response }}</td><td><time datetime="{{ log.created_at.isoformat() }}">{{ log.created_at.strftime('%b %d, %Y %H:%M') }}</time></td></tr>
+      {% else %}<tr><td class="table-empty" colspan="4">{% if query %}No conversations match that search.{% else %}No conversations have been logged yet.{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>
+{% endblock %}

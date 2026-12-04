@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a3b">
+    <meta name="description" content="{{ article.description|truncate(160, True, '…') }}">
+    <title>{{ article.title }} | CareerFinder AI</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='careerfinder-logo.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='15') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css', v='12') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='news.css', v='15') }}">
+  </head>
+  <body class="dashboard-page news-page article-page">
+    <header class="site-header dashboard-header">
+      <a class="brand dashboard-brand" href="{{ url_for('dashboard') }}" aria-label="CareerFinder AI dashboard">
+        <img class="brand-mark" src="{{ url_for('static', filename='careerfinder-logo.svg') }}" alt="" aria-hidden="true">
+        <span>CareerFinder <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="dashboard-nav" aria-label="Main navigation">
+        <a class="dashboard-nav-link" href="{{ url_for('dashboard') }}">Home</a>
+        <a class="dashboard-nav-link active" href="{{ url_for('news') }}" aria-current="page">News &amp; Updates</a>
+      </nav>
+      <div class="dashboard-right">
+        <div class="dashboard-user">
+          <span>Welcome, <strong>{{ user_name }}</strong></span>
+          <form action="{{ url_for('logout') }}" method="post">
+            <button class="dashboard-logout" type="submit">Logout</button>
+          </form>
+        </div>
+        <a class="dashboard-start" href="{{ url_for('news') }}">All News <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <main class="article-main">
+      <a class="article-back-link" href="{{ url_for('news') }}">← Back to News</a>
+      <article class="article-shell">
+        {% if article.image_url or article.commons_image_url %}
+          <figure class="article-cover-figure">
+            <img class="article-cover" src="{{ article.image_url or article.commons_image_url }}" alt="{{ article.title }}">
+            {% if article.image_url and article.url %}
+              <figcaption class="commons-image-credit">
+                <a href="{{ article.url }}" target="_blank" rel="noopener noreferrer">Story photo · {{ article.source }}</a>
+              </figcaption>
+            {% elif article.commons_image_page_url %}
+              <figcaption class="commons-image-credit">
+                <a href="{{ article.commons_image_page_url }}" target="_blank" rel="noopener noreferrer">Photo: {{ article.commons_image_credit }}</a>
+                {% if article.commons_image_license_url %}
+                  · <a href="{{ article.commons_image_license_url }}" target="_blank" rel="noopener noreferrer">{{ article.commons_image_license }}</a>
+                {% else %}
+                  · {{ article.commons_image_license }}
+                {% endif %}
+              </figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+        <div class="article-body">
+          <span class="news-category">{{ article.category }}</span>
+          <h1>{{ article.title }}</h1>
+          <div class="article-meta">
+            <span><small>Source</small><strong>{{ article.source }}</strong></span>
+            <time{% if article.published_date %} datetime="{{ article.published_date.strftime('%Y-%m-%d') }}"{% endif %}><small>Published</small>{{ article.date }}</time>
+          </div>
+          <div class="article-copy">
+            {% for paragraph in article.paragraphs %}
+              <p>{{ paragraph }}</p>
+            {% endfor %}
+          </div>
+          {% if article.url %}
+            <aside class="article-source-note">
+              <p>This is a summary of the story. Visit {{ article.source }} for the original article and full details.</p>
+              <a class="article-source-link" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">
+                Read full story at {{ article.source }} <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
+          {% endif %}
+        </div>
+      </article>
+    </main>
+    <script src="{{ url_for('static', filename='script.js', v='17') }}" defer></script>
+  </body>
+</html>
